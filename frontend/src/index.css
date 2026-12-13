@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html, body, #root {
+    height: 100%;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, #C8E8E9 0%, #D5ECEF 50%, #DEEEF4 100%);
+    background-attachment: fixed;
+    color: #111827;
+    overscroll-behavior: none;
+  }
+
+  input, select, textarea {
+    background-color: #FFFFFF;
+    color: #111827;
+    border-color: #DCE9EA;
+  }
+
+  input::placeholder, textarea::placeholder {
+    color: #8A9BB0;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #159B91;
+    box-shadow: 0 0 0 3px rgba(21, 155, 145, 0.16);
+  }
+
+  svg.lucide {
+    stroke-width: 2.3;
+  }
+}
+
+.glass-panel {
+  background: #F7FBFB;
+  border: 1px solid #DCE9EA;
+  box-shadow: 0 10px 30px -8px rgba(17, 24, 39, 0.06), 0 2px 8px -2px rgba(21, 155, 145, 0.06);
+}
+
+.glass-bar {
+  background: rgba(247, 251, 251, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid #DCE9EA;
+  box-shadow: 0 8px 24px -6px rgba(17, 24, 39, 0.07);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(220, 233, 234, 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: #9CC5C4;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #159B91;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-invoice,
+  #printable-invoice * {
+    visibility: visible;
+  }
+  #printable-invoice {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #ffffff !important;
+    color: #111827 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+}

@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+backend/node_modules/
+frontend/node_modules/
+
+# Build outputs
+frontend/dist/
+dist/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Local SQLite database & uploads
+backend/data/
+backend/uploads/
+
+# OS & logs
+.DS_Store
+*.log
+npm-debug.log*
