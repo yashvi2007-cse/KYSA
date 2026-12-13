@@ -339,5 +339,103 @@ function initSchema(db) {
     CREATE INDEX IF NOT EXISTS idx_purchase_orders_store ON purchase_orders(store_id, purchase_date);
     CREATE INDEX IF NOT EXISTS idx_notifications_store_status ON notifications(store_id, status);
     CREATE INDEX IF NOT EXISTS idx_stock_movements_store ON stock_movements(store_id, created_at);
+
+    CREATE TABLE IF NOT EXISTS prescription_scans (
+      id TEXT PRIMARY KEY,
+      store_id TEXT NOT NULL REFERENCES stores(id) ON DELETE CASCADE,
+      uploaded_by TEXT REFERENCES users(id) ON DELETE SET NULL,
+      image_path TEXT NOT NULL DEFAULT '',
+      extracted_text TEXT NOT NULL DEFAULT '',
+      ocr_engine TEXT NOT NULL DEFAULT 'tesseract',
+      processing_status TEXT NOT NULL DEFAULT 'processed' CHECK (processing_status IN ('pending', 'processed', 'unclear', 'failed')),
+      retention_expires_at TEXT,
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+
+    CREATE TABLE IF NOT EXISTS prescription_extractions (
+      id TEXT PRIMARY KEY,
+      store_id TEXT NOT NULL REFERENCES stores(id) ON DELETE CASCADE,
+      prescription_scan_id TEXT NOT NULL REFERENCES prescription_scans(id) ON DELETE CASCADE,
+      medicine_name TEXT NOT NULL DEFAULT '',
+      composition TEXT NOT NULL DEFAULT '',
+      strength TEXT NOT NULL DEFAULT '',
+      dosage_instructions TEXT NOT NULL DEFAULT '',
+      frequency TEXT NOT NULL DEFAULT '',
+      duration TEXT NOT NULL DEFAULT '',
+      quantity TEXT NOT NULL DEFAULT '',
+      other_instructions TEXT NOT NULL DEFAULT '',
+      simple_explanation TEXT NOT NULL DEFAULT '',
+      uncertain_words TEXT NOT NULL DEFAULT '[]',
+      warnings TEXT NOT NULL DEFAULT '[]',
+      confidence_score REAL NOT NULL DEFAULT 0.0 CHECK (confidence_score >= 0 AND confidence_score <= 100),
+      verification_status TEXT NOT NULL DEFAULT 'pending' CHECK (verification_status IN ('pending', 'edited', 'confirmed', 'doctor_clarification_needed')),
+      verified_by TEXT REFERENCES users(id) ON DELETE SET NULL,
+      verified_at TEXT,
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+
+    CREATE TABLE IF NOT EXISTS medicine_scans (
+      id TEXT PRIMARY KEY,
+      store_id TEXT NOT NULL REFERENCES stores(id) ON DELETE CASCADE,
+      scanned_by TEXT REFERENCES users(id) ON DELETE SET NULL,
+      image_path TEXT NOT NULL DEFAULT '',
+      extracted_text TEXT NOT NULL DEFAULT '',
+      extracted_name TEXT NOT NULL DEFAULT '',
+      extracted_composition TEXT NOT NULL DEFAULT '',
+      extracted_strength TEXT NOT NULL DEFAULT '',
+      extracted_dosage_form TEXT NOT NULL DEFAULT '',
+      extracted_manufacturer TEXT NOT NULL DEFAULT '',
+      release_type TEXT NOT NULL DEFAULT '',
+      processing_status TEXT NOT NULL DEFAULT 'processed' CHECK (processing_status IN ('pending', 'processed', 'insufficient_info', 'failed')),
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+
+    CREATE TABLE IF NOT EXISTS medicine_scan_matches (
+      id TEXT PRIMARY KEY,
+      store_id TEXT NOT NULL REFERENCES stores(id) ON DELETE CASCADE,
+      medicine_scan_id TEXT NOT NULL REFERENCES medicine_scans(id) ON DELETE CASCADE,
+      medicine_id TEXT NOT NULL REFERENCES medicines(id) ON DELETE CASCADE,
+      match_score REAL NOT NULL DEFAULT 0.0 CHECK (match_score >= 0 AND match_score <= 100),
+      match_status TEXT NOT NULL DEFAULT 'possible_match' CHECK (match_status IN ('strong_match', 'possible_match', 'insufficient_info', 'no_match')),
+      match_reason TEXT NOT NULL DEFAULT '',
+      mismatch_details TEXT NOT NULL DEFAULT '',
+      pharmacist_verification_status TEXT NOT NULL DEFAULT 'pending' CHECK (pharmacist_verification_status IN ('pending', 'verified', 'rejected')),
+      verified_by TEXT REFERENCES users(id) ON DELETE SET NULL,
+      verified_at TEXT,
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+
+    CREATE TABLE IF NOT EXISTS expiry_loss_records (
+      id TEXT PRIMARY KEY,
+      store_id TEXT NOT NULL REFERENCES stores(id) ON DELETE CASCADE,
+      batch_id TEXT NOT NULL REFERENCES medicine_batches(id) ON DELETE CASCADE,
+      medicine_id TEXT NOT NULL REFERENCES medicines(id) ON DELETE CASCADE,
+      quantity_written_off INTEGER NOT NULL CHECK (quantity_written_off > 0),
+      inventory_cost REAL NOT NULL CHECK (inventory_cost >= 0),
+      actual_loss_amount REAL NOT NULL CHECK (actual_loss_amount >= 0),
+      recovery_amount REAL NOT NULL DEFAULT 0.0 CHECK (recovery_amount >= 0),
+      recovery_status TEXT NOT NULL DEFAULT 'none' CHECK (recovery_status IN ('none', 'pending_credit', 'recovered')),
+      write_off_date TEXT NOT NULL DEFAULT (date('now')),
+      reason TEXT NOT NULL DEFAULT 'Expired stock write-off',
+      created_by TEXT REFERENCES users(id) ON DELETE SET NULL,
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+
+    CREATE TABLE IF NOT EXISTS stockout_incidents (
+      id TEXT PRIMARY KEY,
+      store_id TEXT NOT NULL REFERENCES stores(id) ON DELETE CASCADE,
+      medicine_id TEXT NOT NULL REFERENCES medicines(id) ON DELETE CASCADE,
+      batch_or_inventory_reference TEXT NOT NULL DEFAULT '',
+      stockout_started_at TEXT NOT NULL DEFAULT (datetime('now')),
+      restocked_at TEXT,
+      incident_status TEXT NOT NULL DEFAULT 'active' CHECK (incident_status IN ('active', 'resolved')),
+      duration_hours REAL,
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_rx_scans_store ON prescription_scans(store_id, created_at);
+    CREATE INDEX IF NOT EXISTS idx_med_scans_store ON medicine_scans(store_id, created_at);
+    CREATE INDEX IF NOT EXISTS idx_expiry_loss_store ON expiry_loss_records(store_id, write_off_date);
+    CREATE INDEX IF NOT EXISTS idx_stockout_store_med ON stockout_incidents(store_id, medicine_id, incident_status);
   `);
 }

@@ -16,6 +16,8 @@ import expenseRoutes from './routes/expenses.js';
 import notificationRoutes from './routes/notifications.js';
 import reportRoutes from './routes/reports.js';
 import demoRoutes from './routes/demo.js';
+import prescriptionRoutes from './routes/prescriptions.js';
+import medicineFinderRoutes from './routes/medicineFinder.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -46,6 +48,8 @@ export function createApp(customDb = null) {
   app.use('/api/notifications', notificationRoutes);
   app.use('/api/reports', reportRoutes);
   app.use('/api/demo', demoRoutes);
+  app.use('/api/prescriptions', prescriptionRoutes);
+  app.use('/api/medicine-finder', medicineFinderRoutes);
 
   // Centralized error handler
   app.use((err, req, res, _next) => {

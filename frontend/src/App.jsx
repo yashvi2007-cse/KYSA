@@ -14,6 +14,8 @@ import ExpiryPage from './pages/ExpiryPage.jsx';
 import AnalyticsPage from './pages/AnalyticsPage.jsx';
 import ReportsPage from './pages/ReportsPage.jsx';
 import SettingsPage from './pages/SettingsPage.jsx';
+import PrescriptionTranslatorPage from './pages/PrescriptionTranslatorPage.jsx';
+import MedicineFinderPage from './pages/MedicineFinderPage.jsx';
 
 function ProtectedRoute({ children }) {
   const { user, loading } = useAuth();
@@ -47,6 +49,8 @@ export default function App() {
             <Route path="customers" element={<CustomersPage />} />
             <Route path="history" element={<BillHistoryPage />} />
             <Route path="analytics" element={<AnalyticsPage />} />
+            <Route path="prescription-translator" element={<PrescriptionTranslatorPage />} />
+            <Route path="medicine-finder" element={<MedicineFinderPage />} />
             <Route path="reports" element={<ReportsPage />} />
             <Route path="settings" element={<SettingsPage />} />
           </Route>

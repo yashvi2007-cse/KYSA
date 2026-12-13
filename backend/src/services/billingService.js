@@ -2,6 +2,7 @@ import { v4 as uuidv4 } from 'uuid';
 import { withTransaction } from '../db/localDb.js';
 import { logAudit, logStockMovement } from '../utils/audit.js';
 import { refreshStoreNotifications } from './notificationService.js';
+import { syncStockoutIncidents } from './stockoutService.js';
 
 function round2(n) {
   return Math.round((Number(n) + Number.EPSILON) * 100) / 100;
@@ -260,6 +261,7 @@ export function createSale(db, {
     });
 
     refreshStoreNotifications(db, storeId);
+    syncStockoutIncidents(db, storeId, today);
 
     return getSaleById(db, storeId, saleId);
   });
@@ -358,6 +360,7 @@ export function processSaleReturn(db, { storeId, userId, saleId, returnItems = [
     });
 
     refreshStoreNotifications(db, storeId);
+    syncStockoutIncidents(db, storeId);
 
     return getSaleById(db, storeId, saleId);
   });

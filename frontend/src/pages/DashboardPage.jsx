@@ -3,16 +3,24 @@ import { useNavigate } from 'react-router-dom';
 import {
   Receipt, ScanBarcode, Package, CalendarClock, ShoppingBag,
   Truck, Users, BarChart3, FileText, ChevronRight, Bell,
+  FileScan, SearchCheck, TrendingDown, AlertCircle, Settings, History,
 } from 'lucide-react';
 
 const quickModules = [
+  { to: '/billing', label: 'Billing', icon: Receipt },
   { to: '/inventory', label: 'Inventory', icon: Package },
+  { to: '/customers', label: 'Customers', icon: Users },
+  { to: '/reports', label: 'Reports', icon: FileText },
+  { to: '/prescription-translator', label: 'Rx Translator', icon: FileScan },
+  { to: '/medicine-finder', label: 'Med Finder', icon: SearchCheck },
+  { to: '/analytics?tab=expiry-loss', label: 'Expiry Loss', icon: TrendingDown },
+  { to: '/analytics?tab=stockout', label: 'Stockouts', icon: AlertCircle },
   { to: '/expiry', label: 'Expiry', icon: CalendarClock },
   { to: '/purchases', label: 'Purchases', icon: ShoppingBag },
   { to: '/suppliers', label: 'Suppliers', icon: Truck },
-  { to: '/customers', label: 'Customers', icon: Users },
+  { to: '/history', label: 'History', icon: History },
   { to: '/analytics', label: 'P&L', icon: BarChart3 },
-  { to: '/reports', label: 'Reports', icon: FileText },
+  { to: '/settings', label: 'Settings', icon: Settings },
 ];
 
 export default function DashboardPage() {

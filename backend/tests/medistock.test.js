@@ -208,4 +208,136 @@ describe('MediStock Core Business Workflows', () => {
     const b1 = medDetail.data.batches.find((b) => b.batch_number === 'B1-EARLY');
     assert.equal(b1.available_quantity, 2);
   });
+
+  it('handles Prescription Translator, Medicine Finder mismatches, Expiry Loss write-offs, and Stockout state transitions', async () => {
+    const regA = await req('/api/auth/register', {
+      method: 'POST',
+      body: { fullName: 'Dr. Kysa', email: 'kysa@test.in', password: 'Password123', storeName: 'KYSA Test Pharmacy' },
+    });
+    const tokenA = regA.data.token;
+
+    const regB = await req('/api/auth/register', {
+      method: 'POST',
+      body: { fullName: 'Other Owner', email: 'other@test.in', password: 'Password123', storeName: 'Other Store' },
+    });
+    const tokenB = regB.data.token;
+
+    // 1. Prescription Translator: unclear & clear lines + pharmacist confirmation
+    const rxRes = await req('/api/prescriptions/analyze', {
+      method: 'POST',
+      token: tokenA,
+      body: {
+        extractedText: 'Tab Dolo 650mg BD PC x 5 days\n??? xyzq 10mg',
+        ocrConfidence: 82,
+      },
+    });
+    assert.equal(rxRes.status, 201);
+    assert.equal(rxRes.data.scan.extractions.length, 2);
+    assert.equal(rxRes.data.scan.extractions[0].strength, '650mg');
+    assert.match(rxRes.data.scan.extractions[0].simple_explanation, /Twice daily/i);
+    assert.ok(rxRes.data.scan.extractions[1].uncertain_words.length > 0);
+    assert.ok(rxRes.data.scan.extractions[1].warnings.length > 0);
+
+    // Multi-store isolation on prescription scan
+    const rxFromB = await req(`/api/prescriptions/${rxRes.data.scan.id}`, { token: tokenB });
+    assert.equal(rxFromB.status, 404);
+
+    // Pharmacist verification
+    const verifyRx = await req(`/api/prescriptions/extractions/${rxRes.data.scan.extractions[0].id}/verify`, {
+      method: 'PATCH',
+      token: tokenA,
+      body: { status: 'confirmed' },
+    });
+    assert.equal(verifyRx.status, 200);
+    assert.equal(verifyRx.data.extraction.verification_status, 'confirmed');
+
+    // 2. Medicine Finder: composition + strength + release mismatch detection
+    const medRes = await req('/api/medicines', {
+      method: 'POST',
+      token: tokenA,
+      body: {
+        name: 'Metformin SR 500',
+        brand_name: 'Glycomet SR',
+        generic_name: 'Metformin',
+        composition: 'Metformin Hydrochloride SR 500mg',
+        category: 'Tablet',
+        gst_percent: 5,
+      },
+    });
+    const medId = medRes.data.medicine.id;
+
+    // Scan with 650mg & no SR -> must flag strength & release mismatch
+    const mfMismatch = await req('/api/medicine-finder/match', {
+      method: 'POST',
+      token: tokenA,
+      body: { extractedText: 'Metformin 650mg Tablet' },
+    });
+    assert.equal(mfMismatch.status, 201);
+    assert.ok(mfMismatch.data.scan.matches.length >= 1);
+    assert.match(mfMismatch.data.scan.matches[0].mismatch_details, /Strength mismatch/i);
+    assert.match(mfMismatch.data.scan.matches[0].mismatch_details, /Release characteristic mismatch/i);
+
+    // Strong match
+    const mfStrong = await req('/api/medicine-finder/match', {
+      method: 'POST',
+      token: tokenA,
+      body: { extractedText: 'Metformin SR 500mg Tablet' },
+    });
+    assert.equal(mfStrong.status, 201);
+    assert.equal(mfStrong.data.scan.matches[0].match_status, 'strong_match');
+
+    // 3. Expiry Loss write-off & recovery
+    const expBatch = await req(`/api/medicines/${medId}/batches`, {
+      method: 'POST',
+      token: tokenA,
+      body: { batch_number: 'EXP-LOSS-1', expiry_date: '2022-01-01', purchase_price: 25, selling_price: 40, mrp: 45, available_quantity: 10 },
+    });
+    const writeOff = await req('/api/analytics/expiry-loss/write-off', {
+      method: 'POST',
+      token: tokenA,
+      body: { batchId: expBatch.data.batch.id, quantity: 4, recoveryAmount: 30, recoveryStatus: 'recovered' },
+    });
+    assert.equal(writeOff.status, 201);
+    assert.equal(writeOff.data.record.actual_loss_amount, 100);
+    assert.equal(writeOff.data.record.recovery_amount, 30);
+
+    const elAnalytics = await req('/api/analytics/expiry-loss', { token: tokenA });
+    assert.equal(elAnalytics.status, 200);
+    assert.equal(elAnalytics.data.summary.actualExpiryLoss, 100);
+    assert.equal(elAnalytics.data.summary.recoveredValue, 30);
+    assert.equal(elAnalytics.data.summary.netExpiryLoss, 70);
+
+    // 4. Stockout Frequency state-transition counting
+    const batch2 = await req(`/api/medicines/${medId}/batches`, {
+      method: 'POST',
+      token: tokenA,
+      body: { batch_number: 'VALID-1', expiry_date: '2028-01-01', purchase_price: 25, selling_price: 40, mrp: 45, available_quantity: 2 },
+    });
+    assert.equal(batch2.status, 201);
+
+    // Sell all 2 units -> transitions >0 to 0 -> 1 stockout incident
+    await req('/api/sales', {
+      method: 'POST',
+      token: tokenA,
+      body: { items: [{ medicineId: medId, quantity: 2 }] },
+    });
+    const so1 = await req('/api/analytics/stockout-frequency', { token: tokenA });
+    assert.equal(so1.data.summary.totalIncidents, 1);
+    assert.equal(so1.data.summary.activeStockouts, 1);
+
+    // Checking again while still at 0 must NOT create a 2nd incident
+    const soRepeat = await req('/api/analytics/stockout-frequency', { token: tokenA });
+    assert.equal(soRepeat.data.summary.totalIncidents, 1);
+
+    // Restock -> resolves active incident
+    await req(`/api/medicines/${medId}/batches`, {
+      method: 'POST',
+      token: tokenA,
+      body: { batch_number: 'VALID-2', expiry_date: '2028-06-01', purchase_price: 25, selling_price: 40, mrp: 45, available_quantity: 5 },
+    });
+    const soResolved = await req('/api/analytics/stockout-frequency', { token: tokenA });
+    assert.equal(soResolved.data.summary.totalIncidents, 1);
+    assert.equal(soResolved.data.summary.activeStockouts, 0);
+    assert.equal(soResolved.data.summary.resolvedIncidents, 1);
+  });
 });

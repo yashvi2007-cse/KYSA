@@ -1,6 +1,8 @@
 import express from 'express';
 import { authenticate } from '../middleware/auth.js';
 import { addDays } from '../services/notificationService.js';
+import { getExpiryLossAnalytics, writeOffExpiredBatch, updateExpiryRecovery } from '../services/expiryLossService.js';
+import { getStockoutFrequencyAnalytics } from '../services/stockoutService.js';
 
 const router = express.Router();
 router.use(authenticate);
@@ -95,6 +97,45 @@ router.get('/profit-loss', (req, res) => {
     medicineProfitability,
     expenseByCategory,
   });
+});
+
+router.get('/expiry-loss', (req, res) => {
+  const { fromDate, toDate } = req.query;
+  const data = getExpiryLossAnalytics(req.app.locals.db, req.storeId, { fromDate, toDate });
+  res.json(data);
+});
+
+router.post('/expiry-loss/write-off', (req, res, next) => {
+  try {
+    const record = writeOffExpiredBatch(req.app.locals.db, {
+      storeId: req.storeId,
+      userId: req.user.id,
+      ...req.body,
+    });
+    res.status(201).json({ record });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.patch('/expiry-loss/:id/recovery', (req, res, next) => {
+  try {
+    const record = updateExpiryRecovery(req.app.locals.db, {
+      storeId: req.storeId,
+      userId: req.user.id,
+      recordId: req.params.id,
+      ...req.body,
+    });
+    res.json({ record });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.get('/stockout-frequency', (req, res) => {
+  const { fromDate, toDate } = req.query;
+  const data = getStockoutFrequencyAnalytics(req.app.locals.db, req.storeId, { fromDate, toDate });
+  res.json(data);
 });
 
 export default router;

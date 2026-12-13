@@ -2,6 +2,7 @@ import { v4 as uuidv4 } from 'uuid';
 import { withTransaction } from '../db/localDb.js';
 import { logAudit, logStockMovement } from '../utils/audit.js';
 import { refreshStoreNotifications } from './notificationService.js';
+import { syncStockoutIncidents } from './stockoutService.js';
 
 function round2(n) {
   return Math.round((Number(n) + Number.EPSILON) * 100) / 100;
@@ -145,6 +146,7 @@ export function createPurchaseOrder(db, {
     });
 
     refreshStoreNotifications(db, storeId);
+    syncStockoutIncidents(db, storeId);
     return getPurchaseOrderById(db, storeId, poId);
   });
 }
@@ -210,6 +212,7 @@ export function confirmPurchaseReceipt(db, { storeId, userId, purchaseOrderId, p
     });
 
     refreshStoreNotifications(db, storeId);
+    syncStockoutIncidents(db, storeId);
     return getPurchaseOrderById(db, storeId, po.id);
   });
 }

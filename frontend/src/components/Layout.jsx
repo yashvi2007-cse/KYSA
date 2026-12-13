@@ -3,6 +3,7 @@ import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
   Bell, LogOut, Menu, X, CheckCircle2, Clock,
   Home, Receipt, Package, CalendarClock, ShoppingBag, Truck, Users, FileText, BarChart3, Settings, Cross,
+  FileScan, SearchCheck, TrendingDown, AlertCircle,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
 import { api } from '../lib/api.js';
@@ -21,6 +22,10 @@ const navItems = [
   { to: '/inventory', label: 'Inventory', icon: Package },
   { to: '/customers', label: 'Customers', icon: Users },
   { to: '/reports', label: 'Reports', icon: FileText },
+  { to: '/prescription-translator', label: 'Rx Translator', icon: FileScan },
+  { to: '/medicine-finder', label: 'Med Finder', icon: SearchCheck },
+  { to: '/analytics?tab=expiry-loss', label: 'Expiry Loss', icon: TrendingDown },
+  { to: '/analytics?tab=stockout', label: 'Stockouts', icon: AlertCircle },
   { to: '/expiry', label: 'Expiry', icon: CalendarClock },
   { to: '/purchases', label: 'Purchases', icon: ShoppingBag },
   { to: '/suppliers', label: 'Suppliers', icon: Truck },
