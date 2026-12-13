@@ -9,6 +9,8 @@ From inventory management and billing to expiry-loss prevention, medicine identi
 
 Our vision is to move pharmacies beyond traditional record-keeping software towards proactive, intelligent operations.
 
+<img width="1672" height="941" alt="image" src="https://github.com/user-attachments/assets/539b19e9-21ac-4608-b7d9-a95a1912732d" />
+
 ---
 
 ## Overview
