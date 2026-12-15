@@ -51,7 +51,7 @@ export default function ExpiryPage() {
         </div>
         <button
           onClick={downloadExpiryPdf}
-          className="px-4 py-2 rounded-xl bg-[#159B91] hover:bg-[#20A99D] text-white text-sm font-semibold inline-flex items-center gap-1.5"
+          className="px-4 py-2 rounded-xl btn-3d-primary bg-[#159B91] hover:bg-[#20A99D] text-white text-sm font-semibold inline-flex items-center gap-1.5"
         >
           <Download className="w-4 h-4" /> Download Expiry Report (PDF)
         </button>

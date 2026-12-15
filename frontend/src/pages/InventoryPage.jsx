@@ -173,7 +173,7 @@ export default function InventoryPage() {
 
           <button
             onClick={() => { setEditingMed(null); setMedForm(emptyMed); setShowAddModal(true); }}
-            className="px-4 py-2 rounded-xl bg-[#159B91] hover:bg-[#20A99D] text-white text-sm font-semibold inline-flex items-center gap-1.5 transition-colors"
+            className="px-4 py-2 rounded-xl btn-3d-primary bg-[#159B91] hover:bg-[#20A99D] text-white text-sm font-semibold inline-flex items-center gap-1.5 transition-colors"
           >
             <Plus className="w-4 h-4" /> Add Medicine
           </button>
@@ -343,7 +343,7 @@ export default function InventoryPage() {
                       <td className="px-4 py-3 text-right">
                         <button
                           onClick={() => handleReorder(a)}
-                          className="px-3 py-1.5 rounded-lg bg-[#159B91] hover:bg-[#20A99D] text-white text-xs font-semibold inline-flex items-center gap-1"
+                          className="px-3 py-1.5 rounded-lg btn-3d-primary bg-[#159B91] hover:bg-[#20A99D] text-white text-xs font-semibold inline-flex items-center gap-1"
                         >
                           <ShoppingBag className="w-3.5 h-3.5" /> Reorder Medicine
                         </button>
@@ -442,7 +442,7 @@ export default function InventoryPage() {
 
               <div className="flex justify-end gap-2 pt-2">
                 <button type="button" onClick={() => setShowAddModal(false)} className="px-4 py-2 rounded-xl border border-[#DCE9EA] text-[#111827] text-sm font-semibold">Cancel</button>
-                <button type="submit" className="px-5 py-2 rounded-xl bg-[#159B91] hover:bg-[#20A99D] text-white text-sm font-bold">
+                <button type="submit" className="px-5 py-2 rounded-xl btn-3d-primary bg-[#159B91] hover:bg-[#20A99D] text-white text-sm font-bold">
                   {editingMed ? 'Update Medicine' : 'Save Medicine'}
                 </button>
               </div>
@@ -504,7 +504,7 @@ export default function InventoryPage() {
                   <input required type="number" step="0.01" placeholder="Buy ₹" value={newBatch.purchase_price} onChange={(e) => setNewBatch({ ...newBatch, purchase_price: e.target.value })} className="border rounded-lg px-2.5 py-1.5 text-xs" />
                   <input required type="number" step="0.01" placeholder="Sell ₹" value={newBatch.selling_price} onChange={(e) => setNewBatch({ ...newBatch, selling_price: e.target.value })} className="border rounded-lg px-2.5 py-1.5 text-xs" />
                   <input required type="number" step="0.01" placeholder="MRP ₹" value={newBatch.mrp} onChange={(e) => setNewBatch({ ...newBatch, mrp: e.target.value })} className="border rounded-lg px-2.5 py-1.5 text-xs" />
-                  <button type="submit" className="bg-[#159B91] hover:bg-[#20A99D] text-white rounded-lg px-3 py-1.5 text-xs font-bold">Add Batch</button>
+                  <button type="submit" className="btn-3d-primary bg-[#159B91] hover:bg-[#20A99D] text-white rounded-lg px-3 py-1.5 text-xs font-bold">Add Batch</button>
                 </form>
               </div>
 

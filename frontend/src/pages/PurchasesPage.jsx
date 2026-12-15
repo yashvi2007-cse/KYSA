@@ -97,7 +97,7 @@ export default function PurchasesPage() {
         </div>
         <button
           onClick={() => setShowNew(true)}
-          className="px-4 py-2 rounded-xl bg-[#159B91] hover:bg-[#20A99D] text-white text-sm font-semibold inline-flex items-center gap-1.5"
+          className="px-4 py-2 rounded-xl btn-3d-primary bg-[#159B91] hover:bg-[#20A99D] text-white text-sm font-semibold inline-flex items-center gap-1.5"
         >
           <Plus className="w-4 h-4" /> New Purchase Entry
         </button>
@@ -156,7 +156,7 @@ export default function PurchasesPage() {
                       {po.status !== 'received' && po.status !== 'cancelled' && (
                         <button
                           onClick={() => handleReceivePO(po.id)}
-                          className="px-3 py-1.5 rounded-lg bg-[#159B91] hover:bg-[#20A99D] text-white text-xs font-semibold inline-flex items-center gap-1"
+                          className="px-3 py-1.5 rounded-lg btn-3d-primary bg-[#159B91] hover:bg-[#20A99D] text-white text-xs font-semibold inline-flex items-center gap-1"
                         >
                           <CheckCircle2 className="w-3.5 h-3.5" /> Confirm & Receive
                         </button>
@@ -261,7 +261,7 @@ export default function PurchasesPage() {
 
               <div className="flex justify-end gap-2">
                 <button type="button" onClick={() => setShowNew(false)} className="px-4 py-2 rounded-xl border border-[#DCE9EA] text-[#111827] text-sm font-semibold">Cancel</button>
-                <button type="submit" className="px-5 py-2 rounded-xl bg-[#159B91] hover:bg-[#20A99D] text-white text-sm font-bold">
+                <button type="submit" className="px-5 py-2 rounded-xl btn-3d-primary bg-[#159B91] hover:bg-[#20A99D] text-white text-sm font-bold">
                   {poForm.status === 'received' ? 'Confirm Purchase & Update Stock' : 'Save Purchase Order'}
                 </button>
               </div>

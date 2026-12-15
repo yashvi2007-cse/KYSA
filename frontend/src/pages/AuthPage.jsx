@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
 import { api } from '../lib/api.js';
@@ -76,8 +77,13 @@ export default function AuthPage() {
   }
 
   return (
-    <div className="min-h-screen bg-transparent text-[#111827] flex items-center justify-center p-4">
-      <div className="w-full max-w-5xl grid lg:grid-cols-2 gap-10 items-center">
+    <div className="relative min-h-screen bg-transparent text-[#111827] flex items-center justify-center p-4">
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.25 }}
+        className="relative z-10 w-full max-w-5xl grid lg:grid-cols-2 gap-10 items-center"
+      >
         <div className="space-y-6 p-2">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F7FBFB] border border-[#DCE9EA] text-[#159B91] text-xs font-bold tracking-wide shadow-xs">
             <span className="w-2 h-2 rounded-full bg-[#159B91]" />
@@ -228,7 +234,7 @@ export default function AuthPage() {
             )}
           </form>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }

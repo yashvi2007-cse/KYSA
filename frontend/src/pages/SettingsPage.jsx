@@ -129,7 +129,7 @@ export default function SettingsPage() {
         </div>
 
         {isOwner && (
-          <button type="submit" className="px-5 py-2 rounded-xl bg-[#159B91] hover:bg-[#20A99D] text-white text-sm font-bold inline-flex items-center gap-1.5">
+          <button type="submit" className="px-5 py-2 rounded-xl btn-3d-primary bg-[#159B91] hover:bg-[#20A99D] text-white text-sm font-bold inline-flex items-center gap-1.5">
             <Save className="w-4 h-4" /> Save Profile
           </button>
         )}
@@ -156,7 +156,7 @@ export default function SettingsPage() {
           </div>
         </div>
         {isOwner && (
-          <button type="submit" className="px-5 py-2 rounded-xl bg-[#159B91] hover:bg-[#20A99D] text-white text-sm font-bold inline-flex items-center gap-1.5">
+          <button type="submit" className="px-5 py-2 rounded-xl btn-3d-primary bg-[#159B91] hover:bg-[#20A99D] text-white text-sm font-bold inline-flex items-center gap-1.5">
             <Save className="w-4 h-4" /> Save Rules
           </button>
         )}
@@ -174,7 +174,7 @@ export default function SettingsPage() {
               <option value="pharmacist">Pharmacist</option>
               <option value="cashier">Cashier</option>
             </select>
-            <button type="submit" className="bg-[#159B91] hover:bg-[#20A99D] text-white rounded-xl px-3 py-2 text-xs font-bold inline-flex items-center justify-center gap-1">
+            <button type="submit" className="btn-3d-primary bg-[#159B91] hover:bg-[#20A99D] text-white rounded-xl px-3 py-2 text-xs font-bold inline-flex items-center justify-center gap-1">
               <UserPlus className="w-3.5 h-3.5" /> Add Staff
             </button>
           </form>

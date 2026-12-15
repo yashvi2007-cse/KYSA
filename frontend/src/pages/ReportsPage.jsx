@@ -71,7 +71,7 @@ export default function ReportsPage() {
               </button>
               <button
                 onClick={() => handleDownload(r.id, 'pdf')}
-                className="px-3 py-2 rounded-xl bg-[#159B91] hover:bg-[#20A99D] text-white text-xs font-bold inline-flex items-center gap-1"
+                className="px-3 py-2 rounded-xl btn-3d-primary bg-[#159B91] hover:bg-[#20A99D] text-white text-xs font-bold inline-flex items-center gap-1"
               >
                 <FileText className="w-3.5 h-3.5" /> PDF
               </button>

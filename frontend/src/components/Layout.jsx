@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   Bell, LogOut, Menu, X, CheckCircle2, Clock,
   Home, Receipt, Package, CalendarClock, ShoppingBag, Truck, Users, FileText, BarChart3, Settings, Cross,
@@ -37,6 +38,7 @@ const navItems = [
 export default function Layout() {
   const { user, store, logout } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
   const [notifications, setNotifications] = useState([]);
@@ -100,9 +102,9 @@ export default function Layout() {
     .toUpperCase();
 
   return (
-    <div className="h-screen flex flex-col overflow-hidden bg-transparent text-[#111827]">
+    <div className="relative h-screen flex flex-col overflow-hidden bg-transparent text-[#111827]">
       {/* Floating Aqua-White App Bar */}
-      <div className="px-3 lg:px-6 pt-3 shrink-0 z-30">
+      <div className="relative px-3 lg:px-6 pt-3 shrink-0 z-30">
         <header className="h-15 glass-bar rounded-2xl px-4 lg:px-5 flex items-center justify-between gap-4 max-w-[1440px] mx-auto">
           <div className="flex items-center gap-3 min-w-0">
             <button
@@ -196,9 +198,20 @@ export default function Layout() {
       </div>
 
       {/* Scrollable App Workspace */}
-      <main className="flex-1 overflow-y-auto">
+      <main className="relative z-10 flex-1 overflow-y-auto">
         <div className="min-h-full flex flex-col w-full max-w-[1440px] mx-auto px-4 lg:px-8 py-5 pb-24 md:pb-6">
-          <Outlet />
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={location.pathname + location.search}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.2, ease: 'easeOut' }}
+              className="flex-1 flex flex-col"
+            >
+              <Outlet />
+            </motion.div>
+          </AnimatePresence>
         </div>
       </main>
 

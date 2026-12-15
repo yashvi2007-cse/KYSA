@@ -97,7 +97,7 @@ export default function AnalyticsPage() {
           <p className="text-xs text-[#52647A]">Profit & Loss, Expiry Loss accounting, Stockout Frequency tracking, and Operating Expenses.</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <button onClick={() => exportPnl('pdf')} className="px-3 py-2 rounded-xl bg-[#159B91] hover:bg-[#20A99D] text-white text-xs font-bold inline-flex items-center gap-1">
+          <button onClick={() => exportPnl('pdf')} className="px-3 py-2 rounded-xl btn-3d-primary bg-[#159B91] hover:bg-[#20A99D] text-white text-xs font-bold inline-flex items-center gap-1">
             <Download className="w-3.5 h-3.5" /> P&L PDF
           </button>
           <button onClick={() => exportPnl('csv')} className="px-3 py-2 rounded-xl bg-white border border-[#DCE9EA] hover:border-[#159B91] text-[#111827] text-xs font-semibold inline-flex items-center gap-1">
@@ -313,7 +313,7 @@ export default function AnalyticsPage() {
                         <td className="px-4 py-3 text-right">
                           <button
                             onClick={() => { setWriteOffTarget(b); setWriteOffQty(b.available_quantity); setWriteOffRecovery(0); }}
-                            className="px-3 py-1.5 rounded-lg bg-[#159B91] hover:bg-[#20A99D] text-white font-semibold"
+                            className="px-3 py-1.5 rounded-lg btn-3d-primary bg-[#159B91] hover:bg-[#20A99D] text-white font-semibold"
                           >
                             Write Off
                           </button>
@@ -430,7 +430,7 @@ export default function AnalyticsPage() {
                               },
                             },
                           })}
-                          className="px-3 py-1.5 rounded-lg bg-[#159B91] hover:bg-[#20A99D] text-white font-semibold inline-flex items-center gap-1"
+                          className="px-3 py-1.5 rounded-lg btn-3d-primary bg-[#159B91] hover:bg-[#20A99D] text-white font-semibold inline-flex items-center gap-1"
                         >
                           <ShoppingBag className="w-3.5 h-3.5" /> Reorder
                         </button>
@@ -466,7 +466,7 @@ export default function AnalyticsPage() {
               <label className="block text-xs font-medium text-[#52647A] mb-1">Date</label>
               <input type="date" value={expForm.expense_date} onChange={(e) => setExpForm({ ...expForm, expense_date: e.target.value })} className="w-full border rounded-xl px-3 py-2 text-sm" />
             </div>
-            <button type="submit" className="py-2 px-4 rounded-xl bg-[#159B91] hover:bg-[#20A99D] text-white text-sm font-bold inline-flex items-center justify-center gap-1">
+            <button type="submit" className="py-2 px-4 rounded-xl btn-3d-primary bg-[#159B91] hover:bg-[#20A99D] text-white text-sm font-bold inline-flex items-center justify-center gap-1">
               <Plus className="w-4 h-4" /> Add Expense
             </button>
           </form>

@@ -1,10 +1,13 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import {
   Receipt, ScanBarcode, Package, CalendarClock, ShoppingBag,
   Truck, Users, BarChart3, FileText, ChevronRight, Bell,
   FileScan, SearchCheck, TrendingDown, AlertCircle, Settings, History,
 } from 'lucide-react';
+
+const PharmacyHero3D = lazy(() => import('../components/three/PharmacyHero3D.jsx'));
 
 const quickModules = [
   { to: '/billing', label: 'Billing', icon: Receipt },
@@ -51,7 +54,7 @@ export default function DashboardPage() {
               <button
                 type="button"
                 onClick={() => navigate('/billing')}
-                className="min-w-[225px] px-8 py-4.5 rounded-2xl bg-[#159B91] hover:bg-[#20A99D] text-white font-bold text-base inline-flex items-center justify-center gap-3 shadow-md shadow-[#159B91]/20 transition-all active:scale-[0.98]"
+                className="btn-3d-primary min-w-[225px] px-8 py-4.5 rounded-2xl bg-[#159B91] hover:bg-[#20A99D] text-white font-bold text-base inline-flex items-center justify-center gap-3"
               >
                 <Receipt className="w-6 h-6" strokeWidth={2.4} />
                 NEW BILL
@@ -60,7 +63,7 @@ export default function DashboardPage() {
               <button
                 type="button"
                 onClick={() => navigate('/billing?scan=1')}
-                className="min-w-[225px] px-8 py-4.5 rounded-2xl bg-white border border-[#DCE9EA] hover:border-[#159B91] text-[#111827] font-bold text-base inline-flex items-center justify-center gap-3 shadow-xs transition-all active:scale-[0.98]"
+                className="btn-3d-secondary min-w-[225px] px-8 py-4.5 rounded-2xl bg-white border border-[#DCE9EA] hover:border-[#159B91] text-[#111827] font-bold text-base inline-flex items-center justify-center gap-3"
               >
                 <ScanBarcode className="w-6 h-6 text-[#159B91]" strokeWidth={2.4} />
                 Scan Barcode
@@ -68,51 +71,45 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          {/* Clean Pharmacy Vector Illustration */}
+          {/* Interactive 3D Pharmacy Scene (with SVG Fallback) */}
           <div className="hidden lg:flex lg:col-span-4 justify-end">
-            <svg viewBox="0 0 240 200" className="w-72 h-56 drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <ellipse cx="125" cy="175" rx="95" ry="14" fill="#DCE9EA" />
-              {/* Leaves */}
-              <path d="M72 155 C45 130 45 95 75 82 C85 112 82 140 72 155Z" fill="#20A99D" opacity="0.35" />
-              <path d="M180 155 C208 132 205 95 176 80 C168 112 170 140 180 155Z" fill="#159B91" opacity="0.3" />
-              {/* Medicine Bottle */}
-              <rect x="85" y="68" width="76" height="98" rx="16" fill="#FFFFFF" stroke="#DCE9EA" strokeWidth="2" />
-              <rect x="92" y="48" width="62" height="22" rx="6" fill="#159B91" />
-              <rect x="98" y="96" width="50" height="44" rx="10" fill="#159B91" />
-              <path d="M123 107 V129 M112 118 H134" stroke="#FFFFFF" strokeWidth="5.5" strokeLinecap="round" />
-              {/* Capsule */}
-              <g transform="rotate(-18 55 150)">
-                <rect x="34" y="142" width="44" height="20" rx="10" fill="#FFFFFF" stroke="#DCE9EA" strokeWidth="2" />
-                <path d="M56 142 H68 A10 10 0 0 1 68 162 H56 Z" fill="#20A99D" />
-              </g>
-              {/* Blister Pill */}
-              <rect x="148" y="136" width="54" height="36" rx="10" fill="#FFFFFF" stroke="#DCE9EA" strokeWidth="2" />
-              <circle cx="164" cy="148" r="5.5" fill="#C8E8E9" />
-              <circle cx="186" cy="148" r="5.5" fill="#C8E8E9" />
-              <circle cx="164" cy="162" r="5.5" fill="#C8E8E9" />
-              <circle cx="186" cy="162" r="5.5" fill="#C8E8E9" />
-            </svg>
+            <Suspense
+              fallback={
+                <svg viewBox="0 0 240 200" className="w-72 h-56 drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <ellipse cx="125" cy="175" rx="95" ry="14" fill="#DCE9EA" />
+                  <rect x="85" y="68" width="76" height="98" rx="16" fill="#FFFFFF" stroke="#DCE9EA" strokeWidth="2" />
+                  <rect x="92" y="48" width="62" height="22" rx="6" fill="#159B91" />
+                  <rect x="98" y="96" width="50" height="44" rx="10" fill="#159B91" />
+                  <path d="M123 107 V129 M112 118 H134" stroke="#FFFFFF" strokeWidth="5.5" strokeLinecap="round" />
+                </svg>
+              }
+            >
+              <PharmacyHero3D />
+            </Suspense>
           </div>
         </div>
       </div>
 
       {/* Quick Module Pills Strip */}
       <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
-        {quickModules.map((m) => {
+        {quickModules.map((m, idx) => {
           const Icon = m.icon;
           return (
-            <button
+            <motion.button
               key={m.to}
               type="button"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: idx * 0.02, duration: 0.2 }}
               onClick={() => navigate(m.to)}
-              className="glass-panel rounded-2xl px-4 py-3.5 flex items-center justify-between gap-2 hover:border-[#159B91] transition-all group"
+              className="glass-panel glass-panel-hover rounded-2xl px-4 py-3.5 flex items-center justify-between gap-2 hover:border-[#159B91] group"
             >
               <div className="flex items-center gap-2.5 min-w-0">
                 <Icon className="w-5 h-5 text-[#159B91] shrink-0" strokeWidth={2.4} />
                 <span className="text-xs font-bold text-[#111827] truncate">{m.label}</span>
               </div>
               <ChevronRight className="w-4 h-4 text-[#52647A] group-hover:text-[#159B91] shrink-0" />
-            </button>
+            </motion.button>
           );
         })}
       </div>

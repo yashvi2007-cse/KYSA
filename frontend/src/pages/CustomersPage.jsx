@@ -49,7 +49,7 @@ export default function CustomersPage() {
             <p className="text-xs text-[#52647A]">Retrieve customer purchase history by phone number and track credit balances.</p>
           </div>
         </div>
-        <button onClick={() => setShowAdd(true)} className="px-4 py-2.5 rounded-xl bg-[#159B91] hover:bg-[#20A99D] text-white text-sm font-bold inline-flex items-center gap-1.5 shadow-sm">
+        <button onClick={() => setShowAdd(true)} className="px-4 py-2.5 rounded-xl btn-3d-primary bg-[#159B91] hover:bg-[#20A99D] text-white text-sm font-bold inline-flex items-center gap-1.5 shadow-sm">
           <Plus className="w-5 h-5" strokeWidth={2.5} /> Add Customer
         </button>
       </div>

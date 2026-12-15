@@ -25,12 +25,20 @@ export function createApp(customDb = null) {
   const app = express();
   app.locals.db = customDb || getLocalDb();
 
+  const allowedOrigins = process.env.FRONTEND_URL
+    ? process.env.FRONTEND_URL.split(',').map((o) => o.trim().replace(/\/+$/, '')).filter(Boolean)
+    : [/^http:\/\/localhost:\d+$/, /^http:\/\/127\.0\.0\.1:\d+$/];
+
   app.use(cors({
-    origin: process.env.FRONTEND_URL || [/^http:\/\/localhost:\d+$/, /^http:\/\/127\.0\.0\.1:\d+$/],
+    origin: allowedOrigins,
     credentials: true,
   }));
   app.use(express.json({ limit: '5mb' }));
   app.use('/uploads', express.static(path.resolve(__dirname, '../uploads')));
+
+  app.get('/', (_, res) => {
+    res.json({ status: 'ok', service: 'KYSA API', health: '/api/health' });
+  });
 
   app.get('/api/health', (_, res) => {
     res.json({ status: 'ok', service: 'KYSA API', timestamp: new Date().toISOString() });

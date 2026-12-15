@@ -94,7 +94,7 @@ export default function PrescriptionTranslatorPage() {
         </div>
         <button
           onClick={() => setCameraOpen(true)}
-          className="px-5 py-3 rounded-2xl bg-[#159B91] hover:bg-[#20A99D] text-white text-sm font-bold inline-flex items-center gap-2 shadow-md shadow-[#159B91]/20"
+          className="px-5 py-3 rounded-2xl btn-3d-primary bg-[#159B91] hover:bg-[#20A99D] text-white text-sm font-bold inline-flex items-center gap-2 shadow-md shadow-[#159B91]/20"
         >
           <Camera className="w-5 h-5" /> Scan Prescription
         </button>
@@ -125,7 +125,7 @@ export default function PrescriptionTranslatorPage() {
             <button
               type="submit"
               disabled={busy || !manualText.trim()}
-              className="w-full py-2.5 rounded-xl bg-[#159B91] hover:bg-[#20A99D] text-white text-xs font-bold disabled:opacity-50"
+              className="w-full py-2.5 rounded-xl btn-3d-primary bg-[#159B91] hover:bg-[#20A99D] text-white text-xs font-bold disabled:opacity-50"
             >
               {busy ? 'Analyzing...' : 'Translate Prescription Text'}
             </button>
@@ -276,7 +276,7 @@ export default function PrescriptionTranslatorPage() {
                           </button>
                           <button
                             onClick={() => verifyExtraction(ext.id, 'confirmed')}
-                            className="px-4 py-1.5 rounded-xl bg-[#159B91] hover:bg-[#20A99D] text-white text-xs font-bold inline-flex items-center gap-1"
+                            className="px-4 py-1.5 rounded-xl btn-3d-primary bg-[#159B91] hover:bg-[#20A99D] text-white text-xs font-bold inline-flex items-center gap-1"
                           >
                             <CheckCircle2 className="w-3.5 h-3.5" /> Pharmacist Confirm
                           </button>

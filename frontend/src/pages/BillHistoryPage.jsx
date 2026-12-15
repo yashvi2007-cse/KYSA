@@ -205,7 +205,7 @@ export default function BillHistoryPage() {
               />
               <div className="flex justify-end gap-2">
                 <button type="button" onClick={() => setReturnTarget(null)} className="px-4 py-2 rounded-xl border border-[#DCE9EA] text-[#111827] text-sm font-semibold">Cancel</button>
-                <button type="submit" className="px-5 py-2 rounded-xl bg-[#159B91] hover:bg-[#20A99D] text-white text-sm font-bold">Confirm Return & Restore Stock</button>
+                <button type="submit" className="px-5 py-2 rounded-xl btn-3d-primary bg-[#159B91] hover:bg-[#20A99D] text-white text-sm font-bold">Confirm Return & Restore Stock</button>
               </div>
             </form>
           </div>

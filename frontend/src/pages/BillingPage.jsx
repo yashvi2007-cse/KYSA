@@ -22,6 +22,12 @@ export default function BillingPage() {
   const [paymentMethod, setPaymentMethod] = useState('Cash');
 
   const [scannerOpen, setScannerOpen] = useState(searchParams.get('scan') === '1');
+
+  useEffect(() => {
+    if (searchParams.get('scan') === '1') {
+      setScannerOpen(true);
+    }
+  }, [searchParams]);
   const [generatedSale, setGeneratedSale] = useState(null);
   const [error, setError] = useState('');
   const [warning, setWarning] = useState('');
@@ -427,7 +433,7 @@ export default function BillingPage() {
             type="button"
             disabled={cart.length === 0 || submitting}
             onClick={handleCheckout}
-            className="w-full py-3.5 rounded-xl bg-[#159B91] hover:bg-[#20A99D] text-white font-bold text-base inline-flex items-center justify-center gap-2 disabled:opacity-40 transition-colors"
+            className="w-full py-3.5 rounded-xl btn-3d-primary bg-[#159B91] hover:bg-[#20A99D] text-white font-bold text-base inline-flex items-center justify-center gap-2 disabled:opacity-40 transition-colors"
           >
             <CheckCircle2 className="w-5 h-5" />
             {submitting ? 'Generating Invoice...' : `Generate Bill & Print (${formatINR(totalPayable)})`}
